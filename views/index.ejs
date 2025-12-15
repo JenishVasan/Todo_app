@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --bg: #dfe6e9;
+            --text: #2d3436;
+            --danger: #ff7675;
+            --success: #00b894;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        form input[type="text"] {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        form input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        form button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        label {
+            display: none; /* Hidden visually, kept for accessibility if needed */
+        }
+
+        /* List Styling */
+        .todo-list {
+            list-style: none;
+        }
+        .todo-item {
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .todo-item:hover {
+            transform: scale(1.02);
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .todo-text {
+            font-size: 1rem;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            text-decoration: none;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .edit-btn {
+            color: var(--primary);
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .edit-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            background: rgba(255, 118, 117, 0.1);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .empty-msg {
+            text-align: center;
+            color: #b2bec3;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><i class="fas fa-check-double"></i> Todo List</h1>
+
+    <form action="/" method="post">
+        <label for="taskInput">Add task</label>
+
+        <% if(editTodo){ %>
+            <input type="hidden" name="id" value="<%= editTodo.id %>">
+            <input type="text" id="taskInput" name="task" value="<%= editTodo.td %>" placeholder="Update your task...">
+            <button type="submit">Update</button>
+        <% } else { %>
+            <input type="text" id="taskInput" name="task" placeholder="What needs to be done?" required>
+            <button type="submit"><i class="fas fa-plus"></i></button>
+        <% } %>
+    </form>
+
+    <div class="todo-list">
+        <% if(todo.length > 0) { %>
+            <% todo.forEach(e => { %>
+                <div class="todo-item">
+                    <span class="todo-text"><%= e.td %></span>
+                    <div class="actions">
+                        <a href="/edit/<%= e.id %>" class="btn-icon edit-btn" title="Edit">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="/delete/<%= e.id %>" class="btn-icon delete-btn" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p class="empty-msg">No tasks yet. Add one above!</p>
+        <% } %>
+    </div>
+</div>
+
+</body>
+</html>
